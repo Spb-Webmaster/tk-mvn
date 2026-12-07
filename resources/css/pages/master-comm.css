@@ -7,6 +7,11 @@
   margin: 0 auto;
   padding: 0 46px;
 }
+.mc-page .section-title,
+.mc-page .mc-stage__title,
+.mc-page .mc-price__title {
+  max-width: 800px;
+}
 .mc-page .mc-hero {
   background: var(--navy);
   padding: 80px 0 64px;
@@ -398,6 +403,10 @@
   text-align: center;
   color: #fff;
 }
+.mc-page .mc-price__card .mc-price__title {
+  margin-left: auto;
+  margin-right: auto;
+}
 .mc-page .mc-price__card .s-eye {
   justify-content: center;
 }
@@ -439,6 +448,10 @@
 }
 .mc-page .mc-faq .section-head {
   text-align: center;
+}
+.mc-page .mc-faq .section-head .section-title {
+  margin-left: auto;
+  margin-right: auto;
 }
 .mc-page .mc-faq__list {
   margin: 30px auto 0;
@@ -537,6 +550,10 @@
   max-width: 760px;
   margin: 0 auto 34px;
   text-align: center;
+}
+.mc-page .mc-final__head .section-title {
+  margin-left: auto;
+  margin-right: auto;
 }
 .mc-page .mc-final__head .s-eye {
   justify-content: center;
