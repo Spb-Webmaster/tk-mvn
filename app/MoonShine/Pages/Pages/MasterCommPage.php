@@ -40,7 +40,8 @@ class MasterCommPage extends Page
 
         $data = $request->except(['_token', '_method']);
 
-        $data['stages'] = $this->storeJsonImages($request, 'stages', ['image'], $data['stages'] ?? [], 'content/master-comm');
+        $data['stages']   = $this->storeJsonImages($request, 'stages', ['image'], $data['stages'] ?? [], 'content/master-comm');
+        $data['audience'] = $this->storeJsonImages($request, 'audience', ['image'], $data['audience'] ?? [], 'content/master-comm');
 
         $hero = $this->storeSingleImage($request, 'hero_image', $data, 'content/master-comm');
         if ($hero === null) {
@@ -152,6 +153,11 @@ class MasterCommPage extends Page
                                 Json::make('', 'audience')->fields([
                                     Text::make('Кто', 'title')->unescape(),
                                     Textarea::make('Описание', 'desc')->unescape(),
+                                    Image::make('Картинка', 'image')
+                                        ->disk('public')->dir('content/master-comm')
+                                        ->allowedExtensions(['jpg', 'png', 'jpeg', 'webp'])
+                                        ->removable()
+                                        ->hint('Горизонтальная, примерно 16:9. Пока не загружена — на сайте стоит заглушка'),
                                 ])->vertical()->creatable(limit: 10)->removable(),
                             ]),
                         ])->icon('user-group'),

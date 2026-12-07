@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Изображение будет добавлено">
+    <rect width="640" height="360" fill="#152040"/>
+    <rect width="640" height="360" fill="url(#g)"/>
+    <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#c4963a" stop-opacity="0.16"/>
+            <stop offset="1" stop-color="#c4963a" stop-opacity="0"/>
+        </linearGradient>
+    </defs>
+    <g fill="none" stroke="#c4963a" stroke-opacity="0.55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="256" y="138" width="128" height="92" rx="6"/>
+        <path d="M256 204l32-28 26 22 24-20 46 38"/>
+        <circle cx="297" cy="166" r="10"/>
+    </g>
+</svg>

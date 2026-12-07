@@ -104,8 +104,8 @@ class AxiosController extends Controller
             'name'    => ['nullable', 'string', 'max:150'],
             'email'   => ['nullable', 'email', 'max:150'],
             'company'  => ['nullable', 'string', 'max:200'],
-            'position' => ['nullable', 'string', 'max:200'],
-            'source'   => ['nullable', 'string', 'max:200'],
+            'position' => ['nullable', 'string', 'max:200', new NoLinks()],
+            'source'   => ['nullable', 'string', 'max:200', new NoLinks()],
             'request'  => ['nullable', 'string', 'max:3000', new NoLinks()],
         ])) {
             return $errors;

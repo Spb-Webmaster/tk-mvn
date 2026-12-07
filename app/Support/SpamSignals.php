@@ -33,7 +33,14 @@ class SpamSignals
     {
         $reasons = [];
 
-        $text = trim((string) ($data['Сообщение'] ?? $data['Запрос'] ?? $data['Комментарий'] ?? ''));
+        // Свободные поля заявки разбираем все вместе: рекламу пишут
+        // и в «Запросе», и в «Должности» — там, где форма это позволяет.
+        $text = trim(implode(' ', array_filter([
+            (string) ($data['Сообщение'] ?? ''),
+            (string) ($data['Запрос'] ?? ''),
+            (string) ($data['Комментарий'] ?? ''),
+            (string) ($data['Должность'] ?? ''),
+        ], static fn (string $v): bool => trim($v) !== '')));
         $email = trim((string) ($data['Email'] ?? ''));
         $lower = mb_strtolower($text, 'UTF-8');
 

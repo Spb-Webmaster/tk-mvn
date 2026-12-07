@@ -97,9 +97,15 @@
                 <div class="mc-audience__grid">
                     @foreach($audience as $item)
                         <div class="mc-audience__item card-hover">
-                            <div class="mc-audience__num">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</div>
-                            <div class="mc-audience__title">{!! $item['title'] !!}</div>
-                            @if(!empty($item['desc']))<div class="mc-audience__desc">{!! $item['desc'] !!}</div>@endif
+                            <div class="mc-audience__media">
+                                <img src="{{ !empty($item['image']) ? Storage::url($item['image']) : asset('images/master-comm/audience-placeholder.svg') }}"
+                                     alt="{{ strip_tags($item['title']) }}" loading="lazy">
+                            </div>
+                            <div class="mc-audience__body">
+                                <div class="mc-audience__num">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</div>
+                                <div class="mc-audience__title">{!! $item['title'] !!}</div>
+                                @if(!empty($item['desc']))<div class="mc-audience__desc">{!! $item['desc'] !!}</div>@endif
+                            </div>
                         </div>
                     @endforeach
                 </div>
@@ -137,9 +143,29 @@
                     @if(!empty($mc['results_title']))<h2 class="section-title">{{ $mc['results_title'] }}</h2>@endif
                     @if(!empty($mc['results_lead']))<div class="section-lead">{!! $mc['results_lead'] !!}</div>@endif
                 </div>
+                @php
+                    // Иконки по смыслу пунктов из ТЗ: система переговоров,
+                    // влияние, сложный собеседник, конфликт, результат,
+                    // подтверждённый уровень. Если пунктов добавят больше —
+                    // последняя иконка повторяется.
+                    $resultIcons = [
+                        '<path d="M4 5h16M4 12h10M4 19h7"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M21 19l2 2"/>',
+                        '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="4"/>',
+                        '<circle cx="8.5" cy="8" r="3"/><path d="M3 20c0-3.3 2.5-5.5 5.5-5.5S14 16.7 14 20"/><path d="M16 5h6v5l-2.2-1.6H16z"/>',
+                        '<path d="M12 3l8 4.5v5c0 4.3-3.2 7.8-8 8.5-4.8-.7-8-4.2-8-8.5v-5z"/><path d="M9.5 12.5l1.8 1.8 3.4-3.6"/>',
+                        '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',
+                        '<path d="M8 4h8v6a4 4 0 11-8 0z"/><path d="M8 5H5v2a3 3 0 003 3M16 5h3v2a3 3 0 01-3 3"/><path d="M9 20h6M12 14v6"/>',
+                    ];
+                @endphp
                 <div class="mc-results__grid">
                     @foreach($results as $item)
                         <div class="mc-result card-hover">
+                            <div class="mc-result__icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                     stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    {!! $resultIcons[min($loop->index, count($resultIcons) - 1)] !!}
+                                </svg>
+                            </div>
                             <div class="mc-result__title">{!! $item['title'] !!}</div>
                             @if(!empty($item['desc']))<div class="mc-result__desc">{!! $item['desc'] !!}</div>@endif
                         </div>
@@ -277,7 +303,11 @@
                                     <path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </button>
-                            <div class="mc-faq__a">{!! $item['answer'] ?? '' !!}</div>
+                            <div class="mc-faq__a">
+                                <div class="mc-faq__a-inner">
+                                    <div class="mc-faq__a-pad">{!! $item['answer'] ?? '' !!}</div>
+                                </div>
+                            </div>
                         </div>
                     @endforeach
                 </div>
