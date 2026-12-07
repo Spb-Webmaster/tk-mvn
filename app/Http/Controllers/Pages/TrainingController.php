@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Pages;
 
 use App\Enums\Pages\PageTemplate;
 use App\Enums\Resources\TeaserTemplate;
+use App\Models\Response;
 use App\Models\Setting;
 use App\Models\Training;
 use App\Models\TrainingCategory;
@@ -80,6 +81,15 @@ class TrainingController extends PageController
             $viewData['masterSettings'] = Setting::getGroup('master')->data ?? [];
 
             $viewData['hasUpcomingEvents'] = Training::published()->upcoming()->exists();
+        }
+
+        // Лендинг «Мастер сложных коммуникаций»: весь контент правится
+        // в админке, в своей группе настроек. Письма с заявками, отзывы и
+        // блок о тренере берутся из общих разделов.
+        if ($teaserTemplate === TeaserTemplate::MasterComm) {
+            $viewData['mc']      = Setting::getGroup('master_comm')->data ?? [];
+            $viewData['home']    = Setting::getGroup('home')->data ?? [];
+            $viewData['letters'] = Response::published()->lettersOnHome()->get();
         }
 
         return view('pages.training.list', $viewData);

@@ -131,7 +131,7 @@ class HomePage extends Page
                                         Text::make('Заголовок', 'title'),
                                         Json::make('Опции', 'options')->fields([
                                             Textarea::make('Вопрос', 'question')->unescape(),
-                                            TinyMce::make('Ответ', 'answer'),
+                                            TinyMce::make('Ответ', 'answer')->addOption('height', 250),
                                         ])->vertical()->creatable(limit: 50)->removable(),
                                     ])->vertical()->creatable(limit: 1)->removable(),
                                 ]),

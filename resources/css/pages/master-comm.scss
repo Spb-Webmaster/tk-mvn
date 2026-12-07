@@ -1,0 +1,613 @@
+@charset "utf-8";
+
+// ── Лендинг программы «Мастер сложных коммуникаций» ───────────────────
+
+.mc-page {
+
+    // ── ПЕРВЫЙ ЭКРАН ──────────────────────────────────────────────────
+    .mc-hero {
+        background: var(--navy);
+        padding: 72px 0 64px;
+        position: relative;
+        color: #fff;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 60% 95% at 85% 45%, rgba(196, 150, 58, 0.10) 0%, transparent 68%);
+            pointer-events: none;
+        }
+    }
+
+    // Фон приходит из шаблона в --mc-hero-bg. Затемнение держим плотным
+    // по всей текстовой зоне, чтобы не было видно стыка кромки картинки
+    // с navy, и спадающим справа — там остаётся виден сам снимок.
+    .mc-hero--image {
+        background-image:
+            linear-gradient(90deg,
+                rgba(21, 32, 64, 0.95) 0%,
+                rgba(21, 32, 64, 0.94) 48%,
+                rgba(21, 32, 64, 0.86) 58%,
+                rgba(21, 32, 64, 0.52) 70%,
+                rgba(21, 32, 64, 0.18) 84%,
+                rgba(21, 32, 64, 0) 100%),
+            var(--mc-hero-bg);
+        background-repeat: no-repeat, no-repeat;
+        background-position: center, right center;
+        // auto 100% вместо cover: на широких мониторах cover масштабирует
+        // картинку по ширине и срезает лица сверху
+        background-size: auto, auto 100%;
+    }
+
+    .mc-hero__inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 16px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .mc-hero__title {
+        font-family: var(--serif);
+        font-size: clamp(30px, 4.4vw, 54px);
+        line-height: 1.12;
+        margin: 10px 0 0;
+        max-width: 760px;
+        color: #fff;
+    }
+
+    .mc-hero__subtitle {
+        font-size: clamp(16px, 1.6vw, 21px);
+        line-height: 1.45;
+        color: var(--gold-lt);
+        margin-top: 14px;
+        max-width: 700px;
+    }
+
+    .mc-hero__lead {
+        font-size: 16px;
+        line-height: 1.65;
+        color: rgba(255, 255, 255, 0.82);
+        margin-top: 16px;
+        max-width: 660px;
+    }
+
+    .mc-facts {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 34px;
+        max-width: 860px;
+    }
+
+    .mc-fact {
+        background: rgba(255, 255, 255, 0.055);
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: var(--radius);
+        padding: 18px 16px;
+
+        .mc-fact__num {
+            font-family: var(--serif);
+            font-size: 28px;
+            line-height: 1.1;
+            color: var(--gold-lt);
+            white-space: nowrap;
+        }
+
+        .mc-fact__label {
+            font-size: 13px;
+            line-height: 1.4;
+            color: rgba(255, 255, 255, 0.74);
+            margin-top: 7px;
+        }
+    }
+
+    .mc-discount {
+        margin-top: 26px;
+        padding: 13px 18px;
+        background: rgba(196, 150, 58, 0.14);
+        border: 1px solid rgba(230, 185, 90, 0.42);
+        border-radius: var(--radius);
+        font-size: 15px;
+        color: #fff;
+        display: inline-block;
+    }
+
+    .mc-hero__btn {
+        display: inline-block;
+        margin-top: 26px;
+    }
+
+    .mc-hero__meta {
+        margin-top: 24px;
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.78);
+
+        strong { color: #fff; font-weight: 600; }
+
+        .mc-hero__sep {
+            margin: 0 10px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+    }
+
+    // ── ДЛЯ КОГО ──────────────────────────────────────────────────────
+    .mc-audience__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-top: 34px;
+    }
+
+    .mc-audience__item {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 24px 22px;
+
+        .mc-audience__num {
+            font-family: var(--serif);
+            font-size: 22px;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .mc-audience__title {
+            font-weight: 600;
+            font-size: 17px;
+            line-height: 1.35;
+            color: var(--navy);
+            margin-top: 12px;
+        }
+
+        .mc-audience__desc {
+            font-size: 14.5px;
+            line-height: 1.6;
+            color: var(--muted);
+            margin-top: 9px;
+        }
+    }
+
+    // ── ЗАДАЧИ ────────────────────────────────────────────────────────
+    .mc-tasks {
+        background: var(--bg2);
+    }
+
+    .mc-tasks__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 18px;
+        margin-top: 34px;
+    }
+
+    .mc-task {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 22px;
+
+        .mc-task__title {
+            font-weight: 600;
+            font-size: 16.5px;
+            line-height: 1.35;
+            color: var(--navy);
+        }
+
+        .mc-task__desc {
+            font-size: 14.5px;
+            line-height: 1.6;
+            color: var(--muted);
+            margin-top: 9px;
+        }
+    }
+
+    // ── ЧТО ПОЛУЧИТЕ ──────────────────────────────────────────────────
+    .mc-results__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 18px;
+        margin-top: 34px;
+    }
+
+    .mc-result {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 22px;
+
+        .mc-result__title {
+            font-weight: 600;
+            font-size: 16.5px;
+            line-height: 1.35;
+            color: var(--navy);
+            padding-left: 30px;
+            position: relative;
+            min-height: 22px;
+
+            // Галочка только SVG: символ из CSS ломается на чужой кодировке
+            &::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 2px;
+                width: 20px;
+                height: 20px;
+                background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Ccircle cx='10' cy='10' r='9' fill='%23c4963a' fill-opacity='0.14'/%3E%3Cpath d='M6 10.4l2.6 2.6L14.2 7.4' stroke='%23c4963a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+            }
+        }
+
+        .mc-result__desc {
+            font-size: 14.5px;
+            line-height: 1.6;
+            color: var(--muted);
+            margin-top: 9px;
+        }
+    }
+
+    .mc-outro {
+        margin-top: 30px;
+        padding: 24px 26px;
+        background: var(--navy);
+        border-radius: var(--radius);
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 16.5px;
+        line-height: 1.6;
+    }
+
+    // ── ЭТАПЫ ─────────────────────────────────────────────────────────
+    .mc-stages {
+        background: var(--bg2);
+    }
+
+    .mc-stages__note {
+        margin: 26px 0 0;
+        padding: 16px 20px;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--muted);
+    }
+
+    .mc-stages__list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-top: 24px;
+    }
+
+    .mc-stage {
+        display: grid;
+        grid-template-columns: 230px minmax(0, 1fr);
+        gap: 28px;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 26px 28px;
+
+        .mc-stage__num {
+            font-family: var(--serif);
+            font-size: 20px;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .mc-stage__dates {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--navy);
+            margin-top: 8px;
+        }
+
+        .mc-stage__media {
+            margin-top: 16px;
+            border-radius: var(--radius);
+            overflow: hidden;
+
+            img {
+                display: block;
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        .mc-stage__title {
+            font-family: var(--serif);
+            font-size: clamp(20px, 2.1vw, 26px);
+            line-height: 1.25;
+            color: var(--navy);
+            margin: 0;
+        }
+
+        .mc-stage__subtitle {
+            font-size: 15.5px;
+            color: var(--gold);
+            margin-top: 7px;
+        }
+
+        .mc-stage__desc {
+            font-size: 15px;
+            line-height: 1.65;
+            color: var(--muted);
+            margin-top: 13px;
+        }
+
+        .mc-stage__label {
+            font-size: 12.5px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--navy);
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        .mc-stage__points {
+            list-style: none;
+            margin: 11px 0 0;
+            padding: 0;
+
+            li {
+                position: relative;
+                padding-left: 24px;
+                font-size: 15px;
+                line-height: 1.6;
+                color: var(--text);
+
+                & + li { margin-top: 8px; }
+
+                &::before {
+                    content: '';
+                    position: absolute;
+                    left: 0;
+                    top: 7px;
+                    width: 14px;
+                    height: 14px;
+                    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M2 7.3l3 3L12 3.4' stroke='%23c4963a' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+                }
+            }
+        }
+
+        .mc-stage__exam {
+            margin-top: 18px;
+            padding: 12px 16px;
+            background: var(--bg2);
+            border-radius: var(--radius);
+            font-size: 14.5px;
+            color: var(--navy);
+        }
+    }
+
+    // ── ПРАКТИКА И ЭКЗАМЕНЫ ───────────────────────────────────────────
+    .mc-exams__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-top: 34px;
+    }
+
+    .mc-exam {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 24px;
+
+        .mc-exam__title {
+            font-family: var(--serif);
+            font-size: 21px;
+            line-height: 1.25;
+            color: var(--navy);
+        }
+
+        .mc-exam__desc {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--muted);
+            margin-top: 11px;
+        }
+    }
+
+    // ── СТОИМОСТЬ ─────────────────────────────────────────────────────
+    .mc-price {
+        background: var(--bg2);
+    }
+
+    .mc-price__card {
+        max-width: 760px;
+        margin: 0 auto;
+        background: var(--navy);
+        border-radius: var(--radius);
+        padding: 44px 40px;
+        text-align: center;
+        color: #fff;
+
+        .s-eye { justify-content: center; }
+
+        .mc-price__title {
+            font-family: var(--serif);
+            font-size: clamp(21px, 2.4vw, 28px);
+            line-height: 1.25;
+            margin-top: 12px;
+        }
+
+        .mc-price__value {
+            font-family: var(--serif);
+            font-size: clamp(38px, 5.2vw, 58px);
+            line-height: 1.05;
+            color: var(--gold-lt);
+            margin-top: 18px;
+        }
+
+        .mc-price__desc {
+            font-size: 15.5px;
+            line-height: 1.65;
+            color: rgba(255, 255, 255, 0.8);
+            margin: 16px auto 0;
+            max-width: 520px;
+        }
+
+        .mc-price__discount {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 18px;
+            background: rgba(196, 150, 58, 0.16);
+            border: 1px solid rgba(230, 185, 90, 0.45);
+            border-radius: var(--radius);
+            font-size: 15px;
+        }
+
+        .btn-primary { margin-top: 28px; }
+    }
+
+    // ── ВОПРОСЫ ───────────────────────────────────────────────────────
+    .mc-faq {
+        .section-head { text-align: center; }
+    }
+
+    .mc-faq__list {
+        max-width: 860px;
+        margin: 30px auto 0;
+    }
+
+    .mc-faq__item {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: #fff;
+
+        & + .mc-faq__item { margin-top: 12px; }
+
+        .mc-faq__q {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 22px;
+            background: none;
+            border: 0;
+            cursor: pointer;
+            text-align: left;
+            font-family: var(--sans);
+            font-size: 16.5px;
+            font-weight: 600;
+            line-height: 1.4;
+            color: var(--navy);
+        }
+
+        .mc-faq__icon {
+            flex: 0 0 auto;
+            color: var(--gold);
+            transition: transform 0.2s ease;
+        }
+
+        .mc-faq__a {
+            display: none;
+            padding: 0 22px 20px;
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--muted);
+
+            p { margin: 0 0 10px; }
+            p:last-child { margin-bottom: 0; }
+        }
+
+        &.open {
+            .mc-faq__icon { transform: rotate(180deg); }
+            .mc-faq__a { display: block; }
+        }
+    }
+
+    // ── ФИНАЛ И ФОРМА ─────────────────────────────────────────────────
+    .mc-final {
+        background: var(--navy);
+        color: #fff;
+    }
+
+    .mc-final__head {
+        max-width: 760px;
+        margin: 0 auto 34px;
+        text-align: center;
+
+        .s-eye { justify-content: center; }
+
+        .section-title { color: #fff; }
+
+        .mc-final__lead {
+            font-size: 16.5px;
+            line-height: 1.65;
+            color: rgba(255, 255, 255, 0.82);
+            margin-top: 14px;
+        }
+    }
+
+    // Карточка формы светлее тёмной секции, но остаётся тёмной: так
+    // работают унаследованные от .sbf стили подписей, чекбокса и
+    // подсказки — переопределять цвета под белый фон не требуется.
+    .mc-form {
+        max-width: 760px;
+        margin: 0 auto;
+        background: var(--navy2);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: var(--radius);
+        padding: 32px 34px;
+
+        .mc-form__title {
+            font-family: var(--serif);
+            font-size: 24px;
+            line-height: 1.25;
+            color: #fff;
+        }
+
+        .mc-form__grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px 18px;
+            margin-top: 20px;
+        }
+
+        .sbf-submit { width: 100%; }
+    }
+
+    // ── АДАПТИВ ───────────────────────────────────────────────────────
+    @media (max-width: 1024px) {
+        .mc-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+        .mc-stage {
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .mc-hero--image {
+            background-image:
+                linear-gradient(90deg,
+                    rgba(21, 32, 64, 0.95) 0%,
+                    rgba(21, 32, 64, 0.92) 62%,
+                    rgba(21, 32, 64, 0.72) 82%,
+                    rgba(21, 32, 64, 0.5) 100%),
+                var(--mc-hero-bg);
+        }
+    }
+
+    @media (max-width: 767px) {
+        .mc-hero { padding: 48px 0 44px; }
+
+        .mc-facts {
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .mc-fact { padding: 15px 14px; }
+
+        .mc-price__card { padding: 32px 20px; }
+
+        .mc-stage { padding: 22px 18px; }
+
+        .mc-form {
+            padding: 24px 18px;
+
+            .mc-form__grid { grid-template-columns: 1fr; }
+        }
+
+        .mc-outro { padding: 20px 18px; font-size: 15.5px; }
+    }
+}

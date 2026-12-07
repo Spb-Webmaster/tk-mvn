@@ -103,8 +103,10 @@ class AxiosController extends Controller
             'phone'   => ['required', 'string', 'max:30'],
             'name'    => ['nullable', 'string', 'max:150'],
             'email'   => ['nullable', 'email', 'max:150'],
-            'company' => ['nullable', 'string', 'max:200'],
-            'request' => ['nullable', 'string', 'max:3000', new NoLinks()],
+            'company'  => ['nullable', 'string', 'max:200'],
+            'position' => ['nullable', 'string', 'max:200'],
+            'source'   => ['nullable', 'string', 'max:200'],
+            'request'  => ['nullable', 'string', 'max:3000', new NoLinks()],
         ])) {
             return $errors;
         }
@@ -114,7 +116,9 @@ class AxiosController extends Controller
             'Телефон'     => $request->input('phone'),
             'Email'       => $request->input('email'),
             'Название компании' => $request->input('company'),
+            'Должность'   => $request->input('position'),
             'Запрос'      => $request->input('request'),
+            'Откуда заявка' => $request->input('source'),
         ]);
 
         SendContactFormJob::dispatch($payload);

@@ -2,6 +2,12 @@
 
 return [
     'token' => env('TINYMCE_TOKEN', ''),
+    /*
+     | Плагин `autoresize` намеренно убран: с ним редактор растягивается
+     | под объём текста и форма превращается в бесконечную ленту.
+     | Без него высота фиксированная (см. options.height), а длинный текст
+     | листается прокруткой внутри редактора.
+     */
     'plugins' => [
         'anchor', 'autolink', 'charmap', 'codesample', 'code', 'emoticons', 'image', 'link',
         'lists', 'advlist', 'media', 'searchreplace', 'table', 'wordcount', 'directionality',
@@ -15,6 +21,7 @@ return [
         . 'tableinsertcolbefore tableinsertcolafter tabledeletecol | '
         . 'fullscreen preview print visualblocks visualchars code | help',
     'options' => [
+        // высота редактора вместе с меню и панелью кнопок, пикселей
         'height' => 500,
         'resize' => true,
     ],

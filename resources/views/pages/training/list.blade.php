@@ -2,12 +2,23 @@
 <x-seo.meta-paginated :page="$page" :items="$items" />
 @section('content')
 
-@if($items->count())
+@php
+    // Шаблоны-лендинги: всё содержимое задаётся в админке, привязанных
+    // программ у категории может не быть вовсе — заглушку «в разработке»
+    // для них показывать нельзя. Хлебные крошки они рисуют сами.
+    $standaloneTemplates = [
+        \App\Enums\Resources\TeaserTemplate::Master,
+        \App\Enums\Resources\TeaserTemplate::MasterComm,
+    ];
+    $isStandalone = in_array($teaser_template, $standaloneTemplates, true);
+@endphp
+
+@if($items->count() || $isStandalone)
     <div class="content_page">
         <div class="container">
-            @if($teaser_template !== \App\Enums\Resources\TeaserTemplate::Master)
+            @unless($isStandalone)
                 <div class="block_content__breadcrumbs">{{ Breadcrumbs::render(Route::currentRouteName()) }}</div>
-            @endif
+            @endunless
         </div>
 
         @include($teaser_template->view($section), ['items' => $items, 'route' => $route])

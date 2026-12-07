@@ -221,7 +221,7 @@ final class TrainingFormPage extends FormPage
                                 Box::make('Модули тренинга', [
                                     Json::make('', 'ev_modules')->fields([
                                         Text::make('Название блока', 'title'),
-                                            TinyMce::make('', 'value'),
+                                            TinyMce::make('', 'value')->addOption('height', 250),
                                     ])->vertical()->creatable()->removable(),
                                 ]),
 
@@ -243,7 +243,7 @@ final class TrainingFormPage extends FormPage
                                     Text::make('Заголовок', 'title'),
                                     Json::make('Опции', 'options')->fields([
                                         Textarea::make('Вопрос', 'question')->unescape(),
-                                        TinyMce::make('Ответ', 'answer'),
+                                        TinyMce::make('Ответ', 'answer')->addOption('height', 250),
                                     ])->vertical()->creatable(limit: 50)->removable(),
                                 ])->vertical()->creatable(limit: 1)->removable(),
                             ]),

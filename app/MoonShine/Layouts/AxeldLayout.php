@@ -8,6 +8,7 @@ use App\MoonShine\Pages\Pages\ConstantsPage;
 use App\MoonShine\Pages\Pages\ContactPage;
 use App\MoonShine\Pages\Pages\CorporatePage;
 use App\MoonShine\Pages\Pages\HomePage;
+use App\MoonShine\Pages\Pages\MasterCommPage;
 use App\MoonShine\Pages\Pages\MasterPage;
 use App\MoonShine\Pages\Pages\NewsPage;
 use App\MoonShine\Pages\Pages\PhotoPage;
@@ -88,6 +89,7 @@ final class AxeldLayout extends AppLayout
                MenuItem::make(TrainingLevelResource::class, 'Уровни', 'bars-3'),
                MenuItem::make(TrainingResource::class, 'Страницы', 'document-text'),
                MenuItem::make(MasterPage::class, 'Программа подготовки переговорщиков для бизнеса', 'star'),
+               MenuItem::make(MasterCommPage::class, 'Мастер сложных коммуникаций', 'star'),
            ])->icon('academic-cap'),
 
                MenuItem::make(NewsResource::class, 'Новости', 'document-text'),
