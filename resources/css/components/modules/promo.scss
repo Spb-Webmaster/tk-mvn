@@ -1,0 +1,167 @@
+@charset "utf-8";
+
+// ── Анонс старта программы на главной ─────────────────────────────────
+// Стоит сразу под первым экраном, поэтому держим его светлым: тёмная
+// секция сразу за тёмным героем слилась бы в одно полотно.
+
+.home-promo {
+    padding-top: 0;
+    padding-bottom: 60px;
+
+    .home-promo__card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 48px;
+        align-items: center;
+        background: var(--navy);
+        border-radius: var(--radius);
+        padding: 44px 48px;
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 50% 110% at 88% 50%, rgba(196, 150, 58, 0.16) 0%, transparent 65%);
+            pointer-events: none;
+        }
+    }
+
+    .home-promo__main,
+    .home-promo__side {
+        position: relative;
+        z-index: 1;
+    }
+
+    .s-eye {
+        color: var(--gold);
+    }
+
+    .home-promo__title {
+        font-family: var(--serif);
+        font-size: clamp(24px, 2.6vw, 34px);
+        font-weight: 700;
+        line-height: 1.2;
+        color: #fff;
+        margin: 14px 0 0;
+    }
+
+    .home-promo__lead {
+        font-size: 16px;
+        line-height: 1.65;
+        color: rgba(255, 255, 255, 0.72);
+        margin: 14px 0 0;
+        max-width: 640px;
+    }
+
+    .home-promo__facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 26px;
+    }
+
+    .home-promo__fact {
+        flex: 1 1 130px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: var(--radius);
+        padding: 15px 18px;
+
+        .home-promo__num {
+            font-family: var(--serif);
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--gold-lt);
+            white-space: nowrap;
+        }
+
+        .home-promo__label {
+            font-size: 13px;
+            line-height: 1.4;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 6px;
+        }
+    }
+
+    // Правая колонка: цена и кнопка, отделены тонкой линией
+    .home-promo__side {
+        border-left: 1px solid rgba(255, 255, 255, 0.14);
+        padding-left: 40px;
+        text-align: center;
+    }
+
+    .home-promo__price {
+        font-size: 14px;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 20px;
+
+        strong {
+            display: block;
+            font-family: var(--serif);
+            font-size: 34px;
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--gold-lt);
+            margin-top: 6px;
+            white-space: nowrap;
+        }
+    }
+
+    // Подпись кнопки длинная, а колонка узкая — на широких экранах она
+    // ломалась на две строки
+    .home-promo__btn {
+        width: 100%;
+        text-align: center;
+        white-space: nowrap;
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    @media (max-width: 1024px) {
+        .home-promo__card {
+            grid-template-columns: 1fr;
+            gap: 30px;
+            padding: 36px 32px;
+        }
+
+        .home-promo__side {
+            border-left: 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            padding-left: 0;
+            padding-top: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            text-align: left;
+        }
+
+        .home-promo__price { margin-bottom: 0; }
+        .home-promo__btn { width: auto; flex-shrink: 0; }
+    }
+
+    @media (max-width: 767px) {
+        .home-promo__card { padding: 28px 20px; }
+
+        // по два в ряд: в столбик четыре плитки растягивают блок
+        .home-promo__fact {
+            flex: 1 1 calc(50% - 7px);
+            padding: 13px 14px;
+
+            .home-promo__num { font-size: 22px; }
+            .home-promo__label { font-size: 12px; }
+        }
+
+        .home-promo__side {
+            flex-direction: column;
+            align-items: stretch;
+            text-align: center;
+        }
+
+        .home-promo__btn { width: 100%; }
+    }
+}

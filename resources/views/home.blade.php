@@ -15,6 +15,18 @@
     :desc="$home['hero_desc'] ?? ''"
 />
 
+<!-- PROMO: анонс старта программы -->
+<x-modules.promo
+    :enabled="(bool) ($home['promo_enabled'] ?? false)"
+    :eyebrow="$home['promo_eyebrow'] ?? ''"
+    :title="$home['promo_title'] ?? ''"
+    :lead="$home['promo_lead'] ?? ''"
+    :facts="$home['promo_facts'] ?? []"
+    :price="$home['promo_price'] ?? ''"
+    :btn="$home['promo_btn'] ?? ''"
+    :link="$home['promo_link'] ?? ''"
+/>
+
 <!-- STATS -->
 <x-modules.stats :items="$constants['stats'] ?? []" />
 

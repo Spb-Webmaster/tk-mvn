@@ -67,6 +67,37 @@ class HomePage extends Page
                             ]),
                         ])->icon('home'),
 
+                        // Анонс старта курса: отдельная секция сразу под
+                        // первым экраном. Когда набор закроется, блок
+                        // выключается переключателем, править шаблон не нужно.
+                        Tab::make('Анонс программы', [
+                            Box::make('Показ блока', [
+                                Switcher::make('Показывать анонс на главной', 'promo_enabled')
+                                    ->default(0),
+                            ]),
+                            Box::make('Текст', [
+                                Text::make('Метка над заголовком', 'promo_eyebrow')
+                                    ->hint('Старт новой программы'),
+                                Text::make('Заголовок', 'promo_title')->unescape()
+                                    ->hint('Стартует программа «Мастер сложных коммуникаций»'),
+                                Textarea::make('Описание', 'promo_lead')->unescape(),
+                            ]),
+                            Box::make('Плитка фактов', [
+                                Json::make('', 'promo_facts')->fields([
+                                    Text::make('Значение', 'num')->hint('2 или 200 000 ₽'),
+                                    Text::make('Подпись', 'label')->hint('уровня'),
+                                ])->vertical()->creatable(limit: 6)->removable(),
+                            ]),
+                            Box::make('Цена и кнопка', [
+                                Text::make('Строка о стоимости', 'promo_price')->unescape()
+                                    ->hint('Стоимость курса — 200 000 ₽'),
+                                Text::make('Текст кнопки', 'promo_btn')
+                                    ->hint('Подробнее о программе'),
+                                Text::make('Ссылка кнопки', 'promo_link')
+                                    ->hint('/trainings/master-slozhnyh-kommunikatsij'),
+                            ]),
+                        ])->icon('megaphone'),
+
                         Tab::make('Программы', [
                             Box::make('Заголовок раздела', [
                                 Text::make('Метка', 'programs_eyebrow')

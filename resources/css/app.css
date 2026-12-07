@@ -42,6 +42,7 @@
 /* ── MODULES ── */
 @import 'components/modules/hero.scss';
 @import 'components/modules/stats.scss';
+@import 'components/modules/promo.scss';
 @import 'components/modules/events.scss';
 @import 'components/modules/programs.scss';
 @import 'components/modules/about.scss';
