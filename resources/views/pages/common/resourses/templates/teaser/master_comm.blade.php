@@ -96,7 +96,7 @@
                 </div>
                 <div class="mc-audience__grid">
                     @foreach($audience as $item)
-                        <div class="mc-audience__item card-hover">
+                        <div class="mc-audience__item">
                             <div class="mc-audience__media">
                                 <img src="{{ !empty($item['image']) ? Storage::url($item['image']) : asset('images/master-comm/audience-placeholder.svg') }}"
                                      alt="{{ strip_tags($item['title']) }}" loading="lazy">
@@ -159,7 +159,7 @@
                 @endphp
                 <div class="mc-results__grid">
                     @foreach($results as $item)
-                        <div class="mc-result card-hover">
+                        <div class="mc-result">
                             <div class="mc-result__icon">
                                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                      stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

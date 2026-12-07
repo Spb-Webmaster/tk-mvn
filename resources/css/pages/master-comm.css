@@ -447,7 +447,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: #fff;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color 0.2s;
 }
 .mc-page .mc-faq__item + .mc-faq__item {
   margin-top: 12px;
@@ -486,7 +486,6 @@
 }
 .mc-page .mc-faq__item:hover {
   border-color: rgba(196, 150, 58, 0.5);
-  box-shadow: 0 6px 20px rgba(21, 32, 64, 0.07);
 }
 .mc-page .mc-faq__item:hover .mc-faq__q span::after {
   transform: scaleX(1);
