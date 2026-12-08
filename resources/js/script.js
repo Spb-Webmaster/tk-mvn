@@ -19,6 +19,7 @@ import {initInlineEdit} from "./include/site/inline-edit";
 import {initVideoThumb} from "./include/site/video-thumb";
 import {discussTaskForm} from "./include/site/discuss-task-form";
 import {sidebarRequestForm} from "./include/site/sidebar-request-form";
+import {courseSticky} from "./include/site/course-sticky";
 import {validateAgree} from "./include/site/form-agree";
 
 /** формы со встроенными в blade скриптами вызывают проверку отсюда **/
@@ -40,6 +41,7 @@ document.addEventListener('DOMContentLoaded', function () {
     initInlineEdit()
     initVideoThumb()
     sidebarRequestForm() // форма запроса в сайдбаре программы
+    courseSticky() // блок перехода на полный курс прилипает под шапку
     discussTaskForm()
 
     //   datepicker_date_birthday() // календарик день рождения
