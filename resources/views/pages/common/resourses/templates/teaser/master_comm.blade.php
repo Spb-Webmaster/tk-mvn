@@ -16,6 +16,20 @@
 
     $heroImage = !empty($mc['hero_image']) ? Storage::url($mc['hero_image']) : null;
 
+    // Картинка либо загружена в админке (путь внутри storage), либо лежит
+    // в проекте и задана адресом от корня сайта — тогда отдаём её как есть.
+    $mediaUrl = static function (?string $path): ?string {
+        $path = trim((string) $path);
+
+        if ($path === '') {
+            return null;
+        }
+
+        return str_starts_with($path, '/') || str_starts_with($path, 'http')
+            ? $path
+            : Storage::url($path);
+    };
+
     // Скидка исчезает сама на следующий день после указанной даты
     $discount = trim($mc['discount_text'] ?? '');
     $until    = trim($mc['discount_until'] ?? '');
@@ -98,7 +112,7 @@
                     @foreach($audience as $item)
                         <div class="mc-audience__item">
                             <div class="mc-audience__media">
-                                <img src="{{ !empty($item['image']) ? Storage::url($item['image']) : asset('images/master-comm/audience-placeholder.svg') }}"
+                                <img src="{{ $mediaUrl($item['image'] ?? null) ?? asset('images/master-comm/audience-placeholder.svg') }}"
                                      alt="{{ strip_tags($item['title']) }}" loading="lazy">
                             </div>
                             <div class="mc-audience__body">
@@ -200,14 +214,14 @@
                                 @if(!empty($stage['dates']))<div class="mc-stage__dates">{{ $stage['dates'] }}</div>@endif
                                 @if(!empty($stage['image']))
                                     <div class="mc-stage__media">
-                                        <img src="{{ Storage::url($stage['image']) }}" alt="{{ strip_tags($stage['title']) }}" loading="lazy">
+                                        <img src="{{ $mediaUrl($stage['image']) }}" alt="{{ strip_tags($stage['title']) }}" loading="lazy">
                                     </div>
                                 @endif
                             </div>
                             <div class="mc-stage__body">
                                 <h3 class="mc-stage__title">
                                     @if(!empty($stage['link']))
-                                        <a href="{{ $stage['link'] }}">{!! $stage['title'] !!}</a>
+                                        <a href="{{ $stage['link'] }}"><span>{!! $stage['title'] !!}</span><svg class="mc-stage__link-icon" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12L12 6"/><path d="M6.8 5.6H12.4V11.2"/></svg></a>
                                     @else
                                         {!! $stage['title'] !!}
                                     @endif
