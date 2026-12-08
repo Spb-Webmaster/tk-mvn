@@ -1,5 +1,5 @@
 .home-promo {
-  padding-top: 0;
+  padding-top: 60px;
   padding-bottom: 60px;
 }
 .home-promo .home-promo__card {
@@ -12,13 +12,6 @@
   padding: 44px 48px;
   position: relative;
   overflow: hidden;
-}
-.home-promo .home-promo__card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 50% 110% at 88% 50%, rgba(196, 150, 58, 0.16) 0%, transparent 65%);
-  pointer-events: none;
 }
 .home-promo .home-promo__main,
 .home-promo .home-promo__side {

@@ -5,7 +5,7 @@
 // секция сразу за тёмным героем слилась бы в одно полотно.
 
 .home-promo {
-    padding-top: 0;
+    padding-top: 60px;
     padding-bottom: 60px;
 
     .home-promo__card {
@@ -18,14 +18,6 @@
         padding: 44px 48px;
         position: relative;
         overflow: hidden;
-
-        &::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(ellipse 50% 110% at 88% 50%, rgba(196, 150, 58, 0.16) 0%, transparent 65%);
-            pointer-events: none;
-        }
     }
 
     .home-promo__main,
