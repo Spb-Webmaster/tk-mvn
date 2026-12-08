@@ -22,9 +22,12 @@
     }
   }
 
+  // Отступы в 40px входят в max-width сверх 1400 — на широких мониторах
+  // текст встаёт ровно под логотип и по контенту страницы, а на экранах
+  // 1200–1400 заголовок больше не жмётся к краю окна.
   .hero-inner {
-    max-width: 1400px; margin: 0 auto;
-    padding: 0 15px;
+    max-width: calc(1400px + 80px); margin: 0 auto;
+    padding: 0 40px;
     width: 100%;
     display: flex; align-items: center;
     position: relative; z-index: 1;
@@ -76,6 +79,9 @@
      // background: linear-gradient(to right, var(--navy) 40%, rgba(21,32,64,0.82) 68%, rgba(21,32,64,0.1) 100%);
     }
     .hero-content { max-width: 520px; padding: 0 0 0 50px }
+
+    // На планшете отступ уже даёт .hero-content, иначе они складываются
+    .hero-inner { padding: 0 15px; }
   }
 }
 

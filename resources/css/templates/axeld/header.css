@@ -11,12 +11,12 @@
   /* Бургер — скрыт на десктопе */
 }
 .site-nav .nav-inner {
-  max-width: 1400px;
+  max-width: 1480px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   gap: 36px;
-  padding: 0;
+  padding: 0 40px;
   height: 80px;
 }
 .site-nav .nav-logo img {
@@ -347,6 +347,18 @@
 }
 
 /* ── RESPONSIVE ── */
+/* Ноутбуки и планшеты в альбомной: меню, телефон и кнопка в полный рост
+   уже не помещаются в строку, и кнопка вылезала за отступ. Поджимаем
+   промежутки, тогда отступ от края окна соблюдается. */
+@media (max-width: 1399px) {
+  .site-nav .nav-inner {
+    gap: 20px;
+    padding: 0 24px;
+  }
+  .site-nav .nav-links > li {
+    padding: 0 8px;
+  }
+}
 @media (max-width: 1199px) {
   .site-nav .nav-links, .site-nav .nav-phone, .site-nav .btn-nav {
     display: none;
