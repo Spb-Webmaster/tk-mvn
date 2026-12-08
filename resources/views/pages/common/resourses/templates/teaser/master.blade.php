@@ -190,7 +190,7 @@
 
             <!-- REGISTRATION FORM -->
             @if($hasUpcomingEvents ?? false)
-            <x-training.registration :price="36000" />
+            <x-training.registration :price="(int) ($ms['reg_price'] ?? 0) ?: null" />
             @endif
         </div><!-- /main-col -->
 

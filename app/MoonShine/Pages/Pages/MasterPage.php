@@ -110,6 +110,13 @@ class MasterPage extends Page
                             ]),
                         ])->icon('academic-cap'),
 
+                        Tab::make('Форма записи', [
+                            Box::make('Стоимость участия', [
+                                Text::make('Цена в форме записи', 'reg_price')
+                                    ->hint('Только число, например 50000. Пусто — блок стоимости в форме не выводится'),
+                            ]),
+                        ])->icon('currency-dollar'),
+
                         Tab::make('Сайдбар', [
                             Box::make('Блок «Корпоративная версия»', [
                                 Text::make('Заголовок', 'sidebar_corp_title'),

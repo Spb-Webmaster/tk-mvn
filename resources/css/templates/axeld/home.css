@@ -132,6 +132,10 @@
   .home-section {
     padding: 60px 20px;
   }
+  .home-section > .container {
+    padding-left: 0;
+    padding-right: 0;
+  }
   .section-head {
     margin-bottom: 32px;
   }

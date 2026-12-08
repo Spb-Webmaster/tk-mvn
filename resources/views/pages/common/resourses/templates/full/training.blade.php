@@ -295,6 +295,22 @@
             @endif
             @endif
 
+            {{-- Переход на полный курс: показывается только на страницах
+                 тренингов, которые входят в «Мастер сложных коммуникаций» --}}
+            @if(!empty($course))
+            <a class="to-course" href="{{ $course['course_link'] ?? '/trainings/master-slozhnyh-kommunikatsij' }}">
+                <div class="to-course__body">
+                    <div class="to-course__eye">{{ $course['cross_eyebrow'] ?? 'Полная программа' }}</div>
+                    <div class="to-course__title">{{ $course['cross_title'] ?? 'Хотите освоить не только одну тему, а всю систему сложных коммуникаций?' }}</div>
+                    <p class="to-course__desc">{{ $course['cross_desc'] ?? 'Посмотрите полную программу из четырёх тренингов, четырёх практик и восьми экзаменов.' }}</p>
+                </div>
+                <span class="to-course__btn">
+                    {{ $course['cross_btn'] ?? 'Смотреть программу' }}
+                    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9h11"/><path d="M10 4.5L14.5 9 10 13.5"/></svg>
+                </span>
+            </a>
+            @endif
+
             <!-- ЗАПИСЬ -->
             @if($item->ev_is_upcoming)
             <x-training.registration

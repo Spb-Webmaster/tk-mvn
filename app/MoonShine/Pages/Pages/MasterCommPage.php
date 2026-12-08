@@ -249,6 +249,24 @@ class MasterCommPage extends Page
                             ]),
                         ])->icon('question-mark-circle'),
 
+                        // Блок-перелинковка со страниц отдельных тренингов.
+                        // Появляется на странице тренинга, если на неё
+                        // ссылается этап программы (вкладка «Этапы»).
+                        Tab::make('Блок на страницах тренингов', [
+                            Box::make('Текст', [
+                                Text::make('Надзаголовок', 'cross_eyebrow')
+                                    ->hint('Полная программа'),
+                                Textarea::make('Заголовок', 'cross_title')->unescape()
+                                    ->hint('Хотите освоить не только одну тему, а всю систему сложных коммуникаций?'),
+                                Textarea::make('Описание', 'cross_desc')->unescape()
+                                    ->hint('Посмотрите полную программу из четырёх тренингов, четырёх практик и восьми экзаменов.'),
+                                Text::make('Текст кнопки', 'cross_btn')
+                                    ->hint('Смотреть программу'),
+                                Text::make('Ссылка на программу', 'course_link')
+                                    ->hint('/trainings/master-slozhnyh-kommunikatsij'),
+                            ]),
+                        ])->icon('arrow-top-right-on-square'),
+
                         Tab::make('SEO', [
                             Text::make('Мета-заголовок', 'metatitle')->unescape(),
                             Text::make('Мета-описание', 'description')->unescape(),

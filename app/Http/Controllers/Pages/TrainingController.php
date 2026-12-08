@@ -34,10 +34,22 @@ class TrainingController extends PageController
         $item = $vm->getBySlug($slug);
         $page = $vm->getPageData();
 
+        // Тренинг входит в курс «Мастер сложных коммуникаций», если на его
+        // страницу ссылается один из этапов программы. Так блок-перелинковка
+        // появляется ровно там, где нужно, и следует за правками в админке.
+        $mc        = Setting::getGroup('master_comm')->data ?? [];
+        $stageLink = '/' . trim(request()->path(), '/');
+        $inCourse  = collect($mc['stages'] ?? [])
+            ->pluck('link')
+            ->filter()
+            ->map(fn (string $link): string => rtrim($link, '/'))
+            ->contains($stageLink);
+
         return view('pages.training.show', [
             'page'     => $page,
             'item'     => $item,
             'resource' => 'training',
+            'course'   => $inCourse ? $mc : null,
         ]);
     }
 

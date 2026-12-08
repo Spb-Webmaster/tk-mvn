@@ -640,7 +640,7 @@
 }
 @media (max-width: 767px) {
   .mc-page .container {
-    padding: 0 16px;
+    padding: 0;
   }
   .mc-page .mc-audience__grid {
     grid-template-columns: 1fr;
