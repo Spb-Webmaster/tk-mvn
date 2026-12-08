@@ -1289,10 +1289,17 @@
     z-index: 90;
     margin: 0;
     border-radius: 0;
-    padding: 12px 40px;
+    padding-top: 12px;
+    padding-bottom: 12px;
     gap: 24px;
     box-shadow: 0 10px 30px rgba(21, 32, 64, 0.18);
     animation: to-course-drop 0.25s ease;
+
+    // Фон во всю ширину, а содержимое — по сетке шапки: тот же контейнер
+    // 1400px с отступом 40px, поэтому заголовок встаёт ровно под логотип,
+    // а кнопка — под кнопкой «Оставить запрос».
+    padding-left: max(40px, calc((100% - 1400px) / 2));
+    padding-right: max(40px, calc((100% - 1400px) / 2));
 
     .to-course__eye,
     .to-course__desc {
@@ -1314,9 +1321,13 @@
         padding: 12px 22px;
     }
 
-    @media (max-width: 1199px) {
-        padding: 12px 24px;
+    // До 1399px шапка тоже поджимается до 24px
+    @media (max-width: 1399px) {
+        padding-left: max(24px, calc((100% - 1400px) / 2));
+        padding-right: max(24px, calc((100% - 1400px) / 2));
+    }
 
+    @media (max-width: 1199px) {
         .to-course__title { font-size: 17px; }
     }
 }
