@@ -205,7 +205,13 @@
                                 @endif
                             </div>
                             <div class="mc-stage__body">
-                                <h3 class="mc-stage__title">{!! $stage['title'] !!}</h3>
+                                <h3 class="mc-stage__title">
+                                    @if(!empty($stage['link']))
+                                        <a href="{{ $stage['link'] }}">{!! $stage['title'] !!}</a>
+                                    @else
+                                        {!! $stage['title'] !!}
+                                    @endif
+                                </h3>
                                 @if(!empty($stage['subtitle']))<div class="mc-stage__subtitle">{!! $stage['subtitle'] !!}</div>@endif
                                 @if(!empty($stage['desc']))<div class="mc-stage__desc">{!! $stage['desc'] !!}</div>@endif
 

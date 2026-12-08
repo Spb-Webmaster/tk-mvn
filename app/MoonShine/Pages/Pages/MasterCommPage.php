@@ -203,6 +203,8 @@ class MasterCommPage extends Page
                                         ->hint('По одному пункту на строку'),
                                     Text::make('Закрепление', 'exam')->unescape()
                                         ->hint('Практика и два экзамена: теоретический и практический'),
+                                    Text::make('Ссылка на страницу тренинга', 'link')
+                                        ->hint('Название этапа станет ссылкой. Например: /trainings/master-kommunikatsij/zhestkie-peregovory'),
                                     Image::make('Изображение', 'image')
                                         ->disk('public')->dir('content/master-comm')
                                         ->allowedExtensions(['jpg', 'png', 'jpeg', 'webp'])
