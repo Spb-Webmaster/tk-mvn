@@ -132,6 +132,14 @@
     .home-section {
         padding: 60px 20px;
     }
+
+    // Отступ от края на телефоне даёт только секция. Вложенный .container
+    // добавлял свои 15px сверху, и контент отходил от края на 35px —
+    // вдвое больше, чем в блоке «О тренере», который идёт без контейнера.
+    .home-section > .container {
+        padding-left: 0;
+        padding-right: 0;
+    }
     .section-head {
         margin-bottom: 32px;
     }

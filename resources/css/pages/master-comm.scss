@@ -759,7 +759,8 @@
     }
 
     @media (max-width: 767px) {
-        .container { padding: 0 16px; }
+        // Отступ от края задаёт секция, контейнер свой не добавляет
+        .container { padding: 0; }
 
         .mc-audience__grid { grid-template-columns: 1fr; }
 
