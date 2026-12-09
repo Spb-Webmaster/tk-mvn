@@ -175,7 +175,8 @@ final class TrainingFormPage extends FormPage
                             ])->columnSpan(6),
                             Column::make([
                                 Box::make('Стоимость', [
-                                    Number::make('Стоимость участия', 'ev_price_legal'),
+                                    Number::make('Стоимость участия', 'ev_price_legal')
+                                        ->hint('Пусто — на странице вместо цены выводится фраза из раздела «Константы → Стоимость»'),
                                 ]),
                             ])->columnSpan(6),
                             Column::make([

@@ -346,9 +346,18 @@
 
             <x-training.price-card
                 :price="$item->ev_price_legal"
+                :fallback="$constants['price_on_request'] ?? ''"
                 note="Бронирование места — предоплата 50%. Место формируется по мере набора группы."
             />
             @else
+            {{-- Даты нет. Если нет и цены — пишем, что стоимость
+                 обсуждается индивидуально; ниже идёт форма запроса --}}
+            @unless($item->ev_price_legal)
+            <x-training.price-card
+                :fallback="$constants['price_on_request'] ?? ''"
+                :button="false"
+            />
+            @endunless
             {{-- Заглушка «мероприятия не планируются» заменена формой запроса --}}
             <x-form.sidebar-request />
             @endif

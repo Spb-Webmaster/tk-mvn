@@ -938,6 +938,24 @@
         border-left: 2px solid var(--gold);
     }
 
+    // Фраза вместо цены у программ, где стоимость обсуждается отдельно.
+    // Идёт под заголовком карточки, отделена той же линией, что и цена.
+    .price-request {
+        font-size: 14.5px;
+        line-height: 1.6;
+        color: var(--text);
+        margin: 0;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+    }
+
+    // Карточка с фразой стоит над формой запроса — без зазора они слипались
+    .sb-card--request {
+        .sb-ttl { margin-bottom: 14px; }
+
+        .btn-f { margin-top: 16px; }
+    }
+
     .btn-f {
         display: block;
         width: 100%;
