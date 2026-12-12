@@ -81,18 +81,41 @@ class TrainingController extends PageController
             'route'           => 'training.show',
         ];
 
-        if ($teaserTemplate === TeaserTemplate::Master) {
-            $viewData['masterLevels'] = TrainingLevel::with(['trainings' => function ($q) {
-                $q->with('categories')->where('published', 1)->orderBy('sorting');
+        // Многоэтапные программы: общая страница, внутри — этапы-уровни
+        // со своими тренингами. Шаблон один, тексты у каждой программы
+        // в своей группе настроек.
+        $programGroups = [
+            TeaserTemplate::Master->value    => 'master',
+            TeaserTemplate::Transform->value => 'transform',
+        ];
+
+        if (isset($programGroups[$teaserTemplate->value])) {
+            // Только тренинги этой программы: уровни — общий справочник,
+            // и без отбора по категории на страницу попали бы чужие этапы
+            $inCategory = fn ($q) => $q->where('training_categories.id', $category->id);
+
+            $viewData['masterLevels'] = TrainingLevel::with(['trainings' => function ($q) use ($inCategory) {
+                $q->with('categories')
+                    ->where('published', 1)
+                    ->whereHas('categories', $inCategory)
+                    ->orderBy('sorting');
             }])
-            ->whereBetween('number', [1, 4])
             ->orderBy('number')
             ->get()
-            ->filter(fn($level) => $level->trainings->isNotEmpty());
+            ->filter(fn ($level) => $level->trainings->isNotEmpty())
+            ->values();
 
-            $viewData['masterSettings'] = Setting::getGroup('master')->data ?? [];
+            $viewData['masterSettings'] = Setting::getGroup($programGroups[$teaserTemplate->value])->data ?? [];
 
-            $viewData['hasUpcomingEvents'] = Training::published()->upcoming()->exists();
+            // Запасные тексты в шаблоне написаны для переговорщиков
+            $viewData['masterDefaults'] = $teaserTemplate === TeaserTemplate::Master;
+
+            $viewData['category'] = $category;
+
+            $viewData['hasUpcomingEvents'] = Training::published()
+                ->upcoming()
+                ->whereHas('categories', $inCategory)
+                ->exists();
         }
 
         // Лендинг «Мастер сложных коммуникаций»: весь контент правится

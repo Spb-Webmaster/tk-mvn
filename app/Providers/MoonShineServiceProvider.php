@@ -8,6 +8,7 @@ namespace App\Providers;
 use App\MoonShine\Pages\Pages\ConstantsPage;
 use App\MoonShine\Pages\Pages\MasterCommPage;
 use App\MoonShine\Pages\Pages\MasterPage;
+use App\MoonShine\Pages\Pages\TransformPage;
 use App\MoonShine\Pages\Pages\ContactPage;
 use App\MoonShine\Pages\Pages\CorporatePage;
 use App\MoonShine\Pages\Pages\HomePage;
@@ -75,6 +76,7 @@ class MoonShineServiceProvider extends ServiceProvider
                 ConstantsPage::class,
                 MasterPage::class,
                 MasterCommPage::class,
+                TransformPage::class,
                 SchedulePage::class,
             ])
         ;

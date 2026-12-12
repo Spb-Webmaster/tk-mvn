@@ -19,16 +19,24 @@ use MoonShine\UI\Fields\Json;
 use MoonShine\UI\Fields\Text;
 use MoonShine\UI\Fields\Textarea;
 
+/**
+ * Настройки многоэтапной программы. Этот класс — «Программа подготовки
+ * переговорщиков»; другие программы того же вида наследуют его и меняют
+ * только заголовок и группу настроек (см. TransformPage).
+ */
 class MasterPage extends Page
 {
+    /** Группа настроек, из которой страница программы берёт тексты */
+    protected string $settingsGroup = 'master';
+
     public function getTitle(): string
     {
         return 'Программа подготовки переговорщиков для бизнеса';
     }
 
-    private function getSetting(): Setting
+    protected function getSetting(): Setting
     {
-        return Setting::getGroup('master');
+        return Setting::getGroup($this->settingsGroup);
     }
 
     #[AsyncMethod]
@@ -90,6 +98,8 @@ class MasterPage extends Page
                             Box::make('Блок «Уровни подготовки»', [
                                 Text::make('Метка', 'levels_eyebrow')
                                     ->hint('Структура программы'),
+                                Text::make('Подпись у номера', 'levels_word')
+                                    ->hint('Уровень или Этап — выводится над цифрой. Пусто — «Уровень»'),
                                 Text::make('Заголовок', 'levels_title'),
                                 Textarea::make('Подзаголовок', 'levels_lead')->unescape(),
                             ]),

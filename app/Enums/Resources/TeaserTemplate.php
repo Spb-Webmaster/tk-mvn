@@ -12,6 +12,7 @@ enum TeaserTemplate: string
     case News = 'news';
     case Master = 'master';
     case MasterComm = 'master_comm';
+    case Transform = 'transform';
     case Photo = 'photo';
     case Video = 'video';
     case Response = 'response';
@@ -25,6 +26,7 @@ enum TeaserTemplate: string
             self::Training => 'Обучение',
             self::Master => 'Программа подготовки переговорщиков',
             self::MasterComm => 'Мастер сложных коммуникаций',
+            self::Transform => 'Программа трансформации мышления',
             self::News => 'Новости',
             self::Photo => 'Фото',
             self::Video => 'Видео',

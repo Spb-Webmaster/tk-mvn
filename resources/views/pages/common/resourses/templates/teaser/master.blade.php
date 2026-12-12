@@ -1,4 +1,35 @@
-@php $ms = $masterSettings ?? []; @endphp
+@php
+    // Шаблон многоэтапной программы: «Программа подготовки переговорщиков»,
+    // «Программа трансформации мышления» и любые следующие такого же вида.
+    //
+    // Тексты берутся из своей группы настроек. Запасные тексты в коде
+    // написаны для переговорщиков и подставляются только им ($masterDefaults):
+    // у другой программы пустое поле так и остаётся пустым, а блок без
+    // содержимого не выводится — иначе на чужой странице всплыли бы тексты
+    // про переговоры.
+    $ms  = $masterSettings ?? [];
+    $def = $masterDefaults ?? true;
+    $t   = static fn (string $key, string $fallback = ''): string
+        => (string) (($ms[$key] ?? null) ?? ($def ? $fallback : ''));
+
+    // Подпись у номера: «Уровень 1» у переговорщиков, «Этап 1» у других
+    $levelWord = $t('levels_word', 'Уровень') ?: 'Уровень';
+
+    $heroTitle = $t('hero_title', 'Многоуровневая программа подготовки переговорщиков <br>«<em>Программа подготовки переговорщиков для бизнеса</em>»');
+    $heroLead  = $t('hero_lead', 'Системный курс развития переговорных компетенций — от основ делового общения до мастерства в жёстких коммуникациях.');
+
+    $aboutTitle  = $t('about_title', 'Переговоры — это профессия');
+    $aboutText   = $t('about_text', '<p>Любой бизнес начинается и заканчивается за столом переговоров. От того, кто сядет за этот стол, зависит не только сохранение ресурсов организации, но и возможно судьба самого бизнеса и его собственников.</p><p>Программа «Программа подготовки переговорщиков для бизнеса» — это поэтапный путь от базовых навыков делового общения до уровня опытного переговорщика, способного работать в жёстких условиях и управлять сложными коммуникациями любого уровня.</p>');
+    $aboutQuote  = $t('about_quote', 'Тренинг личная эффективность поможет научиться быть человеком, который всегда добивается поставленной цели.');
+    $aboutAuthor = $t('about_quote_author', '— Василий Никольский, бизнес-тренер');
+
+    $methodCards = $ms['method_cards'] ?? ($def ? [
+        ['title' => 'Практика, а не лекция', 'desc' => '80% времени — упражнения, ролевые игры, кейсы участников. Тренер не читает — он тренирует.'],
+        ['title' => 'Малые группы',          'desc' => 'Оптимальный состав — 12 человек. Каждый участник получает личную обратную связь от тренера.'],
+        ['title' => 'Видеоразбор',           'desc' => 'Ролевые игры записываются и анализируются. Участник видит себя со стороны — это ускоряет рост.'],
+    ] : []);
+    $methodCards = array_values(array_filter((array) $methodCards, fn ($c) => trim($c['title'] ?? '') !== ''));
+@endphp
 
 <div class="training-page master-page">
     <div class="news-page-header pad_t0_important  pad_b0_important">
@@ -9,9 +40,13 @@
             <div class="ph-left">
 
                 <div class="ph-left-pad">
-                    <div class="page-eyebrow">{{ $ms['hero_eyebrow'] ?? 'Флагманская программа' }}</div>
-                    <h1 class="page-title">{!! $ms['hero_title'] ?? 'Многоуровневая программа подготовки переговорщиков <br>«<em>Программа подготовки переговорщиков для бизнеса</em>»' !!}</h1>
-                    <p class="page-lead">{{ $ms['hero_lead'] ?? 'Системный курс развития переговорных компетенций — от основ делового общения до мастерства в жёстких коммуникациях.' }}</p>
+                    @if($t('hero_eyebrow', 'Флагманская программа') !== '')
+                    <div class="page-eyebrow">{{ $t('hero_eyebrow', 'Флагманская программа') }}</div>
+                    @endif
+                    <h1 class="page-title">{!! $heroTitle !== '' ? $heroTitle : e($category->title ?? '') !!}</h1>
+                    @if($heroLead !== '')
+                    <p class="page-lead">{{ $heroLead }}</p>
+                    @endif
                     @php
                         // Незаполненные поля мета-строки не выводятся совсем:
                         // ни подставленного значения по умолчанию, ни висящего разделителя.
@@ -57,21 +92,31 @@
         <div class="main-col">
 
             <!-- О ПРОГРАММЕ -->
+            @if($aboutTitle !== '' || trim(strip_tags($aboutText)) !== '')
             <div class="about">
-                <div class="s-eye">{{ $ms['about_eyebrow'] ?? 'О программе' }}</div>
-                <h2 class="s-ttl">{{ $ms['about_title'] ?? 'Переговоры — это профессия' }}</h2>
-                {!! $ms['about_text'] ?? '<p>Любой бизнес начинается и заканчивается за столом переговоров. От того, кто сядет за этот стол, зависит не только сохранение ресурсов организации, но и возможно судьба самого бизнеса и его собственников.</p><p>Программа «Программа подготовки переговорщиков для бизнеса» — это поэтапный путь от базовых навыков делового общения до уровня опытного переговорщика, способного работать в жёстких условиях и управлять сложными коммуникациями любого уровня.</p>' !!}
+                <div class="s-eye">{{ $t('about_eyebrow', 'О программе') }}</div>
+                @if($aboutTitle !== '')
+                <h2 class="s-ttl">{{ $aboutTitle }}</h2>
+                @endif
+                {!! $aboutText !!}
+                @if($aboutQuote !== '')
                 <div class="about-quote">
-                    «{{ $ms['about_quote'] ?? 'Тренинг личная эффективность поможет научиться быть человеком, который всегда добивается поставленной цели.' }}»
-                    <span>{{ $ms['about_quote_author'] ?? '— Василий Никольский, бизнес-тренер' }}</span>
+                    «{{ $aboutQuote }}»
+                    @if($aboutAuthor !== '')
+                    <span>{{ $aboutAuthor }}</span>
+                    @endif
                 </div>
+                @endif
             </div>
+            @endif
 
             <!-- STRUCTURE -->
             <div class="blk">
-                <div class="s-eye">{{ $ms['levels_eyebrow'] ?? 'Структура программы' }}</div>
-                <h2 class="s-ttl">{{ $ms['levels_title'] ?? 'Уровни подготовки' }}</h2>
-                <p class="blk-lead">{{ $ms['levels_lead'] ?? 'Каждый уровень — самостоятельный тренинг, который можно пройти отдельно. Вместе они составляют полный путь переговорщика.' }}</p>
+                <div class="s-eye">{{ $t('levels_eyebrow', 'Структура программы') }}</div>
+                <h2 class="s-ttl">{{ $t('levels_title', 'Уровни подготовки') }}</h2>
+                @if($t('levels_lead', 'Каждый уровень — самостоятельный тренинг, который можно пройти отдельно. Вместе они составляют полный путь переговорщика.') !== '')
+                <p class="blk-lead">{{ $t('levels_lead', 'Каждый уровень — самостоятельный тренинг, который можно пройти отдельно. Вместе они составляют полный путь переговорщика.') }}</p>
+                @endif
 
                 <div class="levels" id="levels">
 
@@ -100,8 +145,12 @@
                         ];
                     @endphp
 
+                    {{-- Номер считается по порядку внутри программы, а не берётся
+                         из поля «номер уровня»: у второй программы этапы тоже
+                         должны начинаться с единицы --}}
                     @foreach ($masterLevels as $level)
-                    <div class="level-block" id="level-{{ $level->number }}">
+                    @php $levelPos = $loop->iteration; @endphp
+                    <div class="level-block" id="level-{{ $levelPos }}">
                         <div class="level-header">
                             @if($level->alternative)
                             <div class="level-num-col level-num-col--alt">
@@ -109,8 +158,8 @@
                             </div>
                             @else
                             <div class="level-num-col">
-                                <div class="level-label">Уровень</div>
-                                <div class="level-num">{{ $level->number }}</div>
+                                <div class="level-label">{{ $levelWord }}</div>
+                                <div class="level-num">{{ $levelPos }}</div>
                             </div>
                             @endif
                             <div class="level-info-col">
@@ -124,7 +173,7 @@
                                     @endphp
                                     <a class="level-course" href="{{ $trainingUrl }}">
                                         @php
-                                            $pairIdx = ($level->number - 1) % count($iconPairs);
+                                            $pairIdx = ($levelPos - 1) % count($iconPairs);
                                             $iconPath = $iconPairs[$pairIdx][$loop->index % 2];
                                         @endphp
                                         <div class="level-course-icon">
@@ -139,6 +188,8 @@
                                                 @endif
                                                 @if($training->ev_duration_days)
                                                     <span>{{ $training->ev_duration_days }}</span>
+                                                @elseif($training->ev_time)
+                                                    <span>{{ $training->ev_time }}</span>
                                                 @endif
                                                 @if($training->ev_price_legal)
                                                     <span>{{ number_format($training->ev_price_legal, 0, '.', ' ') }}&nbsp;₽</span>
@@ -159,16 +210,12 @@
             </div>
 
             <!-- METHODOLOGY -->
+            @if(count($methodCards))
             <div class="blk">
-                <div class="s-eye">{{ $ms['method_eyebrow'] ?? 'Методология' }}</div>
-                <h2 class="s-ttl">{{ $ms['method_title'] ?? 'Как проходит обучение' }}</h2>
+                <div class="s-eye">{{ $t('method_eyebrow', 'Методология') }}</div>
+                <h2 class="s-ttl">{{ $t('method_title', 'Как проходит обучение') }}</h2>
                 <div class="format-grid">
                     @php
-                        $methodCards = $ms['method_cards'] ?? [
-                            ['title' => 'Практика, а не лекция', 'desc' => '80% времени — упражнения, ролевые игры, кейсы участников. Тренер не читает — он тренирует.'],
-                            ['title' => 'Малые группы',          'desc' => 'Оптимальный состав — 12 человек. Каждый участник получает личную обратную связь от тренера.'],
-                            ['title' => 'Видеоразбор',           'desc' => 'Ролевые игры записываются и анализируются. Участник видит себя со стороны — это ускоряет рост.'],
-                        ];
                         $methodIcons = [
                             '<rect x="4" y="6" width="24" height="20" rx="2"/><path d="M10 6V4M22 6V4M4 12h24"/><path d="M10 18h4M10 22h8"/>',
                             '<circle cx="16" cy="10" r="5"/><path d="M6 28c0-6 4.5-10 10-10s10 4 10 10"/><path d="M22 14l4 4-4 4"/>',
@@ -182,11 +229,12 @@
                             <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{!! $methodIcons[$i] ?? '' !!}</svg>
                         </div>
                         <div class="format-title">{{ $card['title'] }}</div>
-                        <div class="format-desc">{{ $card['desc'] }}</div>
+                        <div class="format-desc">{{ $card['desc'] ?? '' }}</div>
                     </div>
                     @endforeach
                 </div>
             </div>
+            @endif
 
             <!-- REGISTRATION FORM -->
             @if($hasUpcomingEvents ?? false)
@@ -200,7 +248,8 @@
             @if($hasUpcomingEvents ?? false)
                 @php $masterPrices = \App\Models\Setting::getGroup('constants')->data ?? []; @endphp
                 <x-training.price-card
-                    :price="$masterPrices['master_price_legal'] ?? null"
+                    :price="$def ? ($masterPrices['master_price_legal'] ?? null) : ((int) ($ms['reg_price'] ?? 0) ?: null)"
+                    :fallback="$constants['price_on_request'] ?? ''"
                     note="За один модуль (2 дня). Для бронирования места — предоплата 50%."
                 />
             @else
@@ -225,9 +274,9 @@
 @if($hasUpcomingEvents ?? false)
 <x-modules.sb-card
 
-    :title="$ms['sidebar_corp_title']"
-    :desc="$ms['sidebar_corp_text']"
-    :link="$ms['sidebar_corp_btn']"
+    :title="$ms['sidebar_corp_title'] ?? null"
+    :desc="$ms['sidebar_corp_text'] ?? null"
+    :link="$ms['sidebar_corp_btn'] ?? null"
 
 />
 @endif

@@ -9,6 +9,7 @@
     $standaloneTemplates = [
         \App\Enums\Resources\TeaserTemplate::Master,
         \App\Enums\Resources\TeaserTemplate::MasterComm,
+        \App\Enums\Resources\TeaserTemplate::Transform,
     ];
     $isStandalone = in_array($teaser_template, $standaloneTemplates, true);
 @endphp
