@@ -23,6 +23,12 @@
     $aboutQuote  = $t('about_quote', 'Тренинг личная эффективность поможет научиться быть человеком, который всегда добивается поставленной цели.');
     $aboutAuthor = $t('about_quote_author', '— Василий Никольский, бизнес-тренер');
 
+    // Блок «Для кого эта программа» под шапкой. Запасного текста нет ни
+    // у одной программы: незаполненный блок просто не выводится.
+    $audienceEyebrow = trim((string) ($ms['audience_eyebrow'] ?? ''));
+    $audienceTitle   = trim((string) ($ms['audience_title'] ?? ''));
+    $audienceText    = trim((string) ($ms['audience_text'] ?? ''));
+
     $methodCards = $ms['method_cards'] ?? ($def ? [
         ['title' => 'Практика, а не лекция', 'desc' => '80% времени — упражнения, ролевые игры, кейсы участников. Тренер не читает — он тренирует.'],
         ['title' => 'Малые группы',          'desc' => 'Оптимальный состав — 12 человек. Каждый участник получает личную обратную связь от тренера.'],
@@ -90,6 +96,19 @@
     <!-- MAIN LAYOUT -->
     <div class="page-wrap">
         <div class="main-col">
+
+            <!-- ДЛЯ КОГО ЭТА ПРОГРАММА -->
+            @if($audienceTitle !== '' || $audienceText !== '')
+            <div class="blk audience-blk">
+                <div class="s-eye">{{ $audienceEyebrow !== '' ? $audienceEyebrow : 'Для кого эта программа' }}</div>
+                @if($audienceTitle !== '')
+                <h2 class="s-ttl">{{ $audienceTitle }}</h2>
+                @endif
+                @if($audienceText !== '')
+                <p class="blk-lead">{{ $audienceText }}</p>
+                @endif
+            </div>
+            @endif
 
             <!-- О ПРОГРАММЕ -->
             @if($aboutTitle !== '' || trim(strip_tags($aboutText)) !== '')

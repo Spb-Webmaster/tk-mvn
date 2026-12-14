@@ -80,6 +80,15 @@ class MasterPage extends Page
                             ]),
                         ])->icon('home'),
 
+                        Tab::make('Для кого', [
+                            Box::make('Блок «Для кого эта программа»', [
+                                Text::make('Метка', 'audience_eyebrow')
+                                    ->hint('Для кого эта программа'),
+                                Textarea::make('Заголовок', 'audience_title')->unescape(),
+                                Textarea::make('Текст', 'audience_text')->unescape(),
+                            ]),
+                        ])->icon('user-group'),
+
                         Tab::make('О программе', [
                             Box::make('Блок «О программе»', [
                                 Text::make('Метка', 'about_eyebrow')
